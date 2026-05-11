@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formula Sheet – CFA Level 1 Prep</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-brand">CFA Level 1 <span>Prep</span></div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="topics.html">Topics</a></li>
+    <li><a href="quiz.html">Practice Questions</a></li>
+    <li><a href="formulas.html" class="active">Formula Sheet</a></li>
+    <li><a href="plan.html">Study Plan</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <h1>Master Formula Sheet</h1>
+  <p>All key formulas organized by topic — print-friendly</p>
+</div>
+
+<div style="text-align:center;padding:1rem;"><button class="btn btn-primary" onclick="window.print()">🖨️ Print Formula Sheet</button></div>
+
+<div class="formulas-page">
+
+<div class="formula-topic">
+  <h3>⏱️ Time Value of Money</h3>
+  <div class="formula-grid">
+    <div class="formula-item"><div class="f-name">Future Value</div><div class="f-eq">FV = PV × (1 + r)ⁿ</div><div class="f-note">r = period rate, n = periods</div></div>
+    <div class="formula-item"><div class="f-name">Present Value</div><div class="f-eq">PV = FV / (1 + r)ⁿ</div><div class="f-note">Discounting future cash flows</div></div>
+    <div class="formula-item"><div class="f-name">Effective Annual Rate</div><div class="f-eq">EAR = (1 + r_s/m)ᵐ − 1</div><div class="f-note">r_s = stated rate, m = compounding periods per year</div></div>
+    <div class="formula-item"><div class="f-name">Continuous Compounding EAR</div><div class="f-eq">EAR = eʳ − 1</div><div class="f-note">e = 2.71828...</div></div>
+    <div class="formula-item"><div class="f-name">Perpetuity PV</div><div class="f-eq">PV = PMT / r</div><div class="f-note">Infinite stream of equal payments</div></div>
+    <div class="formula-item"><div class="f-name">Growing Perpetuity PV</div><div class="f-eq">PV = PMT / (r − g)</div><div class="f-note">g = constant growth rate; r > g required</div></div>
+    <div class="formula-item"><div class="f-name">Annuity Due vs. Ordinary</div><div class="f-eq">PV_due = PV_ordinary × (1 + r)</div><div class="f-note">Annuity due: payments at beginning of period</div></div>
+    <div class="formula-item"><div class="f-name">Net Present Value</div><div class="f-eq">NPV = Σ [CFₜ / (1+r)ᵗ] − C₀</div><div class="f-note">Accept if NPV > 0; IRR > hurdle rate</div></div>
+  </div>
+</div>
+
+<div class="formula-topic">
+  <h3>📊 Statistics &amp; Probability</h3>
+  <div class="formula-grid">
+    <div class="formula-item"><div class="f-name">Arithmetic Mean</div><div class="f-eq">x̄ = Σxᵢ / n</div></div>
+    <div class="formula-item"><div class="f-name">Geometric Mean Return</div><div class="f-eq">G = [(1+R₁)(1+R₂)...(1+Rₙ)]^(1/n) − 1</div><div class="f-note">Use for compounded returns over time</div></div>
+    <div class="formula-item"><div class="f-name">Harmonic Mean</div><div class="f-eq">H = n / Σ(1/xᵢ)</div><div class="f-note">Use for averaging ratios (P/E), dollar-cost averaging</div></div>
+    <div class="formula-item"><div class="f-name">Sample Variance</div><div class="f-eq">s² = Σ(xᵢ − x̄)² / (n−1)</div><div class="f-note">n−1 = Bessel's correction for sample</div></div>
+    <div class="formula-item"><div class="f-name">Coefficient of Variation</div><div class="f-eq">CV = σ / μ</div><div class="f-note">Risk per unit of return; lower = better</div></div>
+    <div class="formula-item"><div class="f-name">Covariance</div><div class="f-eq">Cov(X,Y) = ρ(X,Y) × σ_X × σ_Y</div></div>
+    <div class="formula-item"><div class="f-name">Correlation</div><div class="f-eq">ρ(X,Y) = Cov(X,Y) / (σ_X × σ_Y)</div><div class="f-note">Range: −1 to +1</div></div>
+    <div class="formula-item"><div class="f-name">Bayes' Theorem</div><div class="f-eq">P(A|B) = P(B|A) × P(A) / P(B)</div></div>
+    <div class="formula-item"><div class="f-name">Standard Error of Mean</div><div class="f-eq">SE = σ / √n</div><div class="f-note">Decreases as sample size increases</div></div>
+    <div class="formula-item"><div class="f-name">t-Statistic</div><div class="f-eq">t = (x̄ − μ₀) / (s / √n)</div><div class="f-note">df = n−1; reject H₀ if |t| > t_critical</div></div>
+    <div class="formula-item"><div class="f-name">R² (OLS Regression)</div><div class="f-eq">R² = SSR / SST = 1 − SSE/SST</div><div class="f-note">Proportion of variance explained</div></div>
+    <div class="formula-item"><div class="f-name">OLS Slope Coefficient</div><div class="f-eq">b₁ = Cov(X,Y) / Var(X)</div></div>
+  </div>
+</div>
+
+<div class="formula-topic">
+  <h3>🌐 Economics</h3>
+  <div class="formula-grid">
+    <div class="formula-item"><div class="f-name">GDP (Expenditure)</div><div class="f-eq">GDP = C + I + G + (X − M)</div><div class="f-note">C=consumption, I=investment, G=govt, X=exports, M=imports</div></div>
+    <div class="formula-item"><div class="f-name">GDP Deflator</div><div class="f-eq">GDP Deflator = (Nominal GDP / Real GDP) × 100</div></div>
+    <div class="formula-item"><div class="f-name">Price Elasticity of Demand</div><div class="f-eq">PED = %ΔQ_d / %ΔP</div><div class="f-note">|PED| > 1 elastic; < 1 inelastic</div></div>
+    <div class="formula-item"><div class="f-name">Quantity Theory of Money</div><div class="f-eq">MV = PQ</div><div class="f-note">M=money supply, V=velocity, P=price level, Q=real output</div></div>
+    <div class="formula-item"><div class="f-name">Purchasing Power Parity</div><div class="f-eq">E(S₁/S₀) ≈ (1+π_A)/(1+π_B)</div><div class="f-note">Higher inflation country currency depreciates</div></div>
+    <div class="formula-item"><div class="f-name">Interest Rate Parity</div><div class="f-eq">F/S = (1+r_d)/(1+r_f)</div><div class="f-note">F=forward, S=spot, r_d=domestic rate, r_f=foreign rate</div></div>
+  </div>
+</div>
+
+<div class="formula-topic">
+  <h3>📋 Financial Statement Analysis</h3>
+  <div class="formula-grid">
+    <div class="formula-item"><div class="f-name">DuPont ROE (3-factor)</div><div class="f-eq">ROE = Net Margin × Asset Turnover × Equity Multiplier</div><div class="f-note">= NI/Rev × Rev/Assets × Assets/Equity</div></div>
+    <div class="formula-item"><div class="f-name">DuPont ROE (5-factor)</div><div class="f-eq">ROE = (NI/EBT) × (EBT/EBIT) × (EBIT/Rev) × (Rev/Assets) × (Assets/Equity)</div></div>
+    <div class="formula-item"><div class="f-name">EPS (Basic)</div><div class="f-eq">EPS = (NI − Preferred Div) / Wtd Avg. Common Shares</div></div>
+    <div class="formula-item"><div class="f-name">Free Cash Flow to Firm</div><div class="f-eq">FCFF = CFO + Int×(1−t) − CapEx</div><div class="f-note">Cash available to all capital providers</div></div>
+    <div class="formula-item"><div class="f-name">Free Cash Flow to Equity</div><div class="f-eq">FCFE = CFO − CapEx + Net Borrowing</div><div class="f-note">Cash available to equity holders</div></div>
+    <div class="formula-item"><div class="f-name">Cash Conversion Cycle</div><div class="f-eq">CCC = DSO + DIO − DPO</div></div>
+    <div class="formula-item"><div class="f-name">Days Sales Outstanding</div><div class="f-eq">DSO = 365 / Receivables Turnover</div></div>
+    <div class="formula-item"><div class="f-name">Days Inventory Outstanding</div><div class="f-eq">DIO = 365 / Inventory Turnover = 365 / (COGS/Avg. Inv.)</div></div>
+    <div class="formula-item"><div class="f-name">Current Ratio</div><div class="f-eq">Current Ratio = Current Assets / Current Liabilities</div></div>
+    <div class="formula-item"><div class="f-name">Interest Coverage</div><div class="f-eq">Interest Coverage = EBIT / Interest Expense</div><div class="f-note">Higher = better ability to service debt</div></div>
+    <div class="formula-item"><div class="f-name">LIFO Reserve Adjustment</div><div class="f-eq">FIFO Inventory = LIFO Inventory + LIFO Reserve</div></div>
+    <div class="formula-item"><div class="f-name">Tax Rate (Effective)</div><div class="f-eq">Effective Tax Rate = Tax Expense / EBT</div></div>
+  </div>
+</div>
+
+<div class="formula-topic">
+  <h3>🏢 Corporate Issuers</h3>
+  <div class="formula-grid">
+    <div class="formula-item"><div class="f-name">WACC</div><div class="f-eq">WACC = (E/V)r_e + (D/V)r_d(1−t)</div><div class="f-note">V = E + D; (1−t) = after-tax debt cost</div></div>
+    <div class="formula-item"><div class="f-name">Cost of Equity (CAPM)</div><div class="f-eq">r_e = r_f + β(r_m − r_f)</div></div>
+    <div class="formula-item"><div class="f-name">Net Working Capital</div><div class="f-eq">NWC = Current Assets − Current Liabilities</div></div>
+    <div class="formula-item"><div class="f-name">Operating Breakeven</div><div class="f-eq">Q_BE = Fixed Costs / (Price − Variable Cost per unit)</div></div>
+    <div class="formula-item"><div class="f-name">Operating Leverage (DOL)</div><div class="f-eq">DOL = %ΔOperating Income / %ΔSales</div></div>
+    <div class="formula-item"><div class="f-name">Financial Leverage (DFL)</div><div class="f-eq">DFL = %ΔEPS / %ΔOperating Income</div></div>
+  </div>
+</div>
+
+<div class="formula-topic">
+  <h3>📈 Equity</h3>
+  <div class="formula-grid">
+    <div class="formula-item"><div class="f-name">Gordon Growth Model (DDM)</div><div class="f-eq">P₀ = D₁ / (r − g)</div><div class="f-note">D₁ = next dividend; r = required return; g = constant growth; r > g</div></div>
+    <div class="formula-item"><div class="f-name">Dividend Growth Rate</div><div class="f-eq">g = ROE × Retention Ratio = ROE × (1 − payout ratio)</div></div>
+    <div class="formula-item"><div class="f-name">Justified P/E</div><div class="f-eq">P/E = (D/E) / (r − g) = (1 − b) / (r − g)</div><div class="f-note">b = retention ratio; D/E = dividend payout ratio</div></div>
+    <div class="formula-item"><div class="f-name">Justified P/B</div><div class="f-eq">P/B = (ROE − g) / (r − g)</div><div class="f-note">P/B > 1 when ROE > r</div></div>
+    <div class="formula-item"><div class="f-name">EV/EBITDA</div><div class="f-eq">EV = Market Cap + Debt − Cash; EV/EBITDA for comparison</div></div>
+    <div class="formula-item"><div class="f-name">Total Return</div><div class="f-eq">Return = (P₁ − P₀ + Div) / P₀</div></div>
+  </div>
+</div>
+
+<div class="formula-topic">
+  <h3>💳 Fixed Income</h3>
+  <div class="formula-grid">
+    <div class="formula-item"><div class="f-name">Bond Price</div><div class="f-eq">P = Σ[C/(1+y)ᵗ] + Par/(1+y)ᴺ</div><div class="f-note">C = coupon, y = YTM per period, N = periods</div></div>
+    <div class="formula-item"><div class="f-name">Current Yield</div><div class="f-eq">CY = Annual Coupon / Bond Price</div></div>
+    <div class="formula-item"><div class="f-name">Modified Duration</div><div class="f-eq">ModDur = MacDur / (1 + y/m)</div><div class="f-note">m = coupon periods per year</div></div>
+    <div class="formula-item"><div class="f-name">Price Change Approximation</div><div class="f-eq">%ΔP ≈ −ModDur × Δy + ½ × Convexity × (Δy)²</div></div>
+    <div class="formula-item"><div class="f-name">Dollar Duration (DV01)</div><div class="f-eq">DV01 = ModDur × Price × 0.0001</div><div class="f-note">Dollar change in value per 1 basis point change in yield</div></div>
+    <div class="formula-item"><div class="f-name">Full Price (Dirty Price)</div><div class="f-eq">Full Price = Flat Price + Accrued Interest</div></div>
+    <div class="formula-item"><div class="f-name">Forward Rate (from Spots)</div><div class="f-eq">(1+z₂)² = (1+z₁)(1+₁f₁)</div><div class="f-note">₁f₁ = 1-year forward rate one year from now</div></div>
+    <div class="formula-item"><div class="f-name">Expected Loss</div><div class="f-eq">EL = PD × LGD = PD × (1 − Recovery Rate)</div></div>
+  </div>
+</div>
+
+<div class="formula-topic">
+  <h3>🔄 Derivatives</h3>
+  <div class="formula-grid">
+    <div class="formula-item"><div class="f-name">Forward Price (No Income)</div><div class="f-eq">F₀ = S₀ × (1 + r)ᵀ</div></div>
+    <div class="formula-item"><div class="f-name">Forward Price (With Income)</div><div class="f-eq">F₀ = (S₀ − PV(I)) × (1 + r)ᵀ</div><div class="f-note">PV(I) = present value of income from asset</div></div>
+    <div class="formula-item"><div class="f-name">Call Option Payoff</div><div class="f-eq">max(Sₜ − X, 0)</div><div class="f-note">X = exercise/strike price; profit = payoff − premium</div></div>
+    <div class="formula-item"><div class="f-name">Put Option Payoff</div><div class="f-eq">max(X − Sₜ, 0)</div></div>
+    <div class="formula-item"><div class="f-name">Put-Call Parity</div><div class="f-eq">C + X/(1+r)ᵀ = P + S₀</div><div class="f-note">European options; C = call price, P = put price</div></div>
+    <div class="formula-item"><div class="f-name">Intrinsic Value (Call)</div><div class="f-eq">IV = max(S − X, 0); Time Value = Price − IV</div></div>
+  </div>
+</div>
+
+<div class="formula-topic">
+  <h3>🏗️ Alternative Investments</h3>
+  <div class="formula-grid">
+    <div class="formula-item"><div class="f-name">Cap Rate (Real Estate)</div><div class="f-eq">Cap Rate = NOI / Property Value</div><div class="f-note">NOI = Gross Income − Vacancy − Operating Expenses</div></div>
+    <div class="formula-item"><div class="f-name">Gross Rent Multiplier</div><div class="f-eq">GRM = Property Price / Gross Annual Rent</div></div>
+    <div class="formula-item"><div class="f-name">TVPI (Private Equity)</div><div class="f-eq">TVPI = (Distributions + Residual Value) / Paid-In Capital</div></div>
+    <div class="formula-item"><div class="f-name">DPI (Distributions)</div><div class="f-eq">DPI = Cumulative Distributions / Paid-In Capital</div></div>
+  </div>
+</div>
+
+<div class="formula-topic">
+  <h3>📂 Portfolio Management</h3>
+  <div class="formula-grid">
+    <div class="formula-item"><div class="f-name">CAPM</div><div class="f-eq">E(Rᵢ) = Rƒ + βᵢ × [E(Rₘ) − Rƒ]</div><div class="f-note">βᵢ = systematic risk; [E(Rₘ)−Rƒ] = market risk premium</div></div>
+    <div class="formula-item"><div class="f-name">Beta</div><div class="f-eq">β = Cov(Rᵢ, Rₘ) / Var(Rₘ) = ρᵢₘ × (σᵢ / σₘ)</div></div>
+    <div class="formula-item"><div class="f-name">2-Asset Portfolio Variance</div><div class="f-eq">σ²_p = w₁²σ₁² + w₂²σ₂² + 2w₁w₂ρ₁₂σ₁σ₂</div></div>
+    <div class="formula-item"><div class="f-name">Sharpe Ratio</div><div class="f-eq">Sharpe = (R_p − Rƒ) / σ_p</div><div class="f-note">Excess return per unit of total risk</div></div>
+    <div class="formula-item"><div class="f-name">Treynor Ratio</div><div class="f-eq">Treynor = (R_p − Rƒ) / β_p</div><div class="f-note">Excess return per unit of systematic risk</div></div>
+    <div class="formula-item"><div class="f-name">Jensen's Alpha</div><div class="f-eq">α = R_p − [Rƒ + β(Rₘ − Rƒ)]</div><div class="f-note">Actual minus CAPM-expected return</div></div>
+    <div class="formula-item"><div class="f-name">Information Ratio</div><div class="f-eq">IR = Active Return / Tracking Error</div><div class="f-note">Active return = R_p − R_benchmark</div></div>
+    <div class="formula-item"><div class="f-name">Coefficient of Determination</div><div class="f-eq">R² = ρ²ᵢₘ</div><div class="f-note">Proportion of portfolio variance explained by market</div></div>
+  </div>
+</div>
+
+</div><!-- formulas-page -->
+
+<footer class="footer">
+  <div class="container">
+    <p>CFA Level 1 Prep &mdash; CFA® is a registered trademark of CFA Institute.</p>
+  </div>
+</footer>
+<style>
+@media print {
+  .navbar, footer, button { display: none !important; }
+  .page-header { background: #1a3a5c !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .formula-topic h3 { border-bottom: 2px solid #c9a84c; }
+  .formula-item { break-inside: avoid; }
+  body { font-size: 11px; }
+}
+</style>
+</body>
+</html>

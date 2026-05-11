@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topics – CFA Level 1 Prep</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-brand">CFA Level 1 <span>Prep</span></div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="topics.html" class="active">Topics</a></li>
+    <li><a href="quiz.html">Practice Questions</a></li>
+    <li><a href="formulas.html">Formula Sheet</a></li>
+    <li><a href="plan.html">Study Plan</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <h1>Study Topics</h1>
+  <p>In-depth study notes for all 10 CFA Level 1 topic areas</p>
+</div>
+
+<div class="topic-tabs">
+  <div class="topic-tabs-inner">
+    <button class="tab-btn active" onclick="showTopic('ethics',this)">Ethics</button>
+    <button class="tab-btn" onclick="showTopic('quant',this)">Quantitative</button>
+    <button class="tab-btn" onclick="showTopic('econ',this)">Economics</button>
+    <button class="tab-btn" onclick="showTopic('fsa',this)">FSA</button>
+    <button class="tab-btn" onclick="showTopic('corp',this)">Corporate</button>
+    <button class="tab-btn" onclick="showTopic('equity',this)">Equity</button>
+    <button class="tab-btn" onclick="showTopic('fi',this)">Fixed Income</button>
+    <button class="tab-btn" onclick="showTopic('deriv',this)">Derivatives</button>
+    <button class="tab-btn" onclick="showTopic('alts',this)">Alternatives</button>
+    <button class="tab-btn" onclick="showTopic('pm',this)">Portfolio Mgmt</button>
+  </div>
+</div>
+
+<div class="topics-content">
+
+<!-- ETHICS -->
+<div id="ethics" class="topic-section active">
+  <h2>⚖️ Ethical &amp; Professional Standards</h2>
+  <div class="weight-badge">Exam Weight: 15–20%</div>
+  <div class="study-grid">
+    <div class="study-card">
+      <h4>The Code of Ethics (6 Components)</h4>
+      <ul>
+        <li>Act with <strong>integrity, competence, diligence, and respect</strong></li>
+        <li>Place clients' interests <strong>above personal interests</strong></li>
+        <li>Use <strong>reasonable care and independent judgment</strong></li>
+        <li>Practice in an <strong>ethical manner</strong> — reflect well on the profession</li>
+        <li>Promote <strong>integrity and viability</strong> of global capital markets</li>
+        <li>Maintain and improve <strong>professional competence</strong></li>
+      </ul>
+    </div>
+    <div class="study-card">
+      <h4>Standards I — Professionalism</h4>
+      <ul>
+        <li><strong>I(A) Knowledge of the Law</strong> — follow the stricter of the Code or local law</li>
+        <li><strong>I(B) Independence &amp; Objectivity</strong> — no gifts/compensation that compromise judgment</li>
+        <li><strong>I(C) Misrepresentation</strong> — no false statements, plagiarism</li>
+        <li><strong>I(D) Misconduct</strong> — no fraud, deceit, or acts of dishonesty</li>
+      </ul>
+    </div>
+    <div class="study-card">
+      <h4>Standards II — Integrity of Capital Markets</h4>
+      <ul>
+        <li><strong>II(A) Material Nonpublic Information</strong> — mosaic theory: public + non-material nonpublic is OK</li>
+        <li><strong>II(B) Market Manipulation</strong> — prohibited: information-based and transaction-based manipulation</li>
+        <li><strong>Key:</strong> "material" = information that a reasonable investor would consider important; "nonpublic" = not available to general public</li>
+      </ul>
+    </div>
+    <div class="study-card">
+      <h4>Standards III — Duties to Clients</h4>
+      <ul>
+        <li><strong>III(A) Loyalty, Prudence &amp; Care</strong> — act in clients' best interest; soft dollars benefit clients</li>
+        <li><strong>III(B) Fair Dealing</strong> — treat all clients fairly; not equally (services may differ)</li>
+        <li><strong>III(C) Suitability</strong> — know your client's IPS, risk tolerance, constraints</li>
+        <li><strong>III(D) Performance Presentation</strong> — must be fair, accurate, complete</li>
+        <li><strong>III(E) Confidentiality</strong> — keep client info confidential unless illegal activity</li>
+      </ul>
+    </div>
+    <div class="study-card">
+      <h4>Standards IV–VII</h4>
+      <ul>
+        <li><strong>IV(A) Loyalty</strong> — don't harm employer; leave with no proprietary information</li>
+        <li><strong>IV(B) Additional Compensation</strong> — written consent before accepting outside compensation</li>
+        <li><strong>IV(C) Responsibilities of Supervisors</strong> — must have compliance system</li>
+        <li><strong>V(A) Diligence &amp; Reasonable Basis</strong> — have a reasonable, independent basis for recommendations</li>
+        <li><strong>V(B) Communication</strong> — distinguish fact from opinion; disclose limitations</li>
+        <li><strong>V(C) Record Retention</strong> — minimum 7 years</li>
+        <li><strong>VI(A) Disclosure of Conflicts</strong> — plain language, prominence</li>
+        <li><strong>VI(B) Priority of Transactions</strong> — clients &gt; employer &gt; member</li>
+        <li><strong>VII(A) Conduct in CFA Program</strong> — no cheating, no disclosing exam questions</li>
+      </ul>
+    </div>
+    <div class="study-card">
+      <h4>GIPS (Global Investment Performance Standards)</h4>
+      <ul>
+        <li>Voluntary standards for investment firms presenting performance to prospective clients</li>
+        <li>Composite: all actual fee-paying, discretionary portfolios with similar strategy</li>
+        <li>Must present minimum <strong>5 years</strong> (or since inception) of compliant history, then build to 10 years</li>
+        <li><strong>TWRR</strong> (time-weighted rate of return) required for performance measurement</li>
+        <li>Requires external verification (recommended, not required)</li>
+        <li>Firms claim compliance — not individual portfolios</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- QUANT -->
+<div id="quant" class="topic-section">
+  <h2>📊 Quantitative Methods</h2>
+  <div class="weight-badge">Exam Weight: 8–12%</div>
+  <div class="study-grid">
+    <div class="study-card">
+      <h4>Time Value of Money</h4>
+      <ul>
+        <li><strong>FV = PV × (1 + r)^n</strong></li>
+        <li><strong>PV = FV / (1 + r)^n</strong></li>
+        <li>Annuity Due: payments at beginning of period; multiply ordinary annuity by (1+r)</li>
+        <li>Perpetuity: PV = PMT / r</li>
+        <li>Effective Annual Rate: EAR = (1 + r/m)^m − 1</li>
+        <li>Continuous: EAR = e^r_stated − 1</li>
+      </ul>
+    </div>
+    <div class="study-card">
+      <h4>Descriptive Statistics</h4>
+      <ul>
+        <li><strong>Mean</strong>: arithmetic (sum/n), geometric (product^(1/n)), harmonic</li>
+        <li>Use <strong>geometric mean</strong> for investment returns over time</li>
+        <li>Use <strong>harmonic mean</strong> for cost averaging (e.g., dollar-cost averaging)</li>
+        <li><strong>Variance</strong>: σ² = Σ(x − μ)² / N (population), s² with n−1 (sample)</li>
+        <li>Skewness: positive = right tail; mean &gt; median &gt; mode</li>
+        <li>Kurtosis: leptokurtic (&gt;3) = fat tails, more extreme values</li>
+        <li>Coefficient of Variation: CV = σ/μ (lower = better risk per unit of return)</li>
+      </ul>
+    </div>
+    <div class="study-card">
+      <h4>Probability Concepts</h4>
+      <ul>
+        <li>P(A or B) = P(A) + P(B) − P(A and B)</li>
+        <li>Conditional: P(A|B) = P(A and B) / P(B)</li>
+        <li>Independent events: P(A and B) = P(A) × P(B)</li>
+        <li>Bayes' Formula: P(A|B) = P(B|A)P(A) / P(B)</li>
+        <li>Expected Value: E(X) = Σ P(xᵢ)·xᵢ</li>
+        <li>Covariance: Cov(A,B) = ρ(A,B) · σ(A) · σ(B)</li>
+      </ul>
+    </div>
+    <div class="study-card">
+      <h4>Distributions &amp; Sampling</h4>
+      <ul>
+        <li><strong>Normal distribution</strong>: 68/95/99.7% rule for 1/2/3 std deviations</li>
+        <li><strong>t-distribution</strong>: used when population variance unknown, heavier tails</li>
+        <li><strong>Chi-square</strong>: test for variance; always positive, right-skewed</li>
+        <li><strong>F-distribution</strong>: ratio of two chi-squares; compare two variances</li>
+        <li>Central Limit Theorem: sample mean ~ Normal with mean=μ, std=σ/√n (n≥30)</li>
+        <li>Standard error of sample mean = σ/√n</li>
+      </ul>
+    </div>
+    <div class="study-card">
+      <h4>Hypothesis Testing</h4>
+      <ul>
+        <li>H₀: null hypothesis (what we challenge); H₁: alternative</li>
+        <li>Type I error: reject true H₀ (= α, significance level)</li>
+        <li>Type II error: fail to reject false H₀ (= β)</li>
+        <li>Power of test = 1 − β</li>
+        <li>p-value &lt; α → reject H₀</li>
+        <li>t-stat = (x̄ − μ₀) / (s / √n)</li>
+      </ul>
+    </div>
+    <div class="study-card">
+      <h4>Regression Analysis</h4>
+      <ul>
+        <li>Simple: Y = b₀ + b₁X + ε</li>
+        <li>b₁ (slope) = Cov(X,Y) / Var(X)</li>
+        <li>R² = correlation² = SSR/SST; percent of variation explained</li>
+        <li>Standard Error of Estimate (SEE): measures dispersion around regression line</li>
+        <li>F-stat tests overall significance of regression</li>
+        <li>Violations: heteroskedasticity, serial correlation, multicollinearity</li>
+      </ul>
+    </div>
+  </div>
+  <div class="key-formulas">
+    <h4>Key Formulas</h4>
+    <div class="formula">FV = PV × (1 + r)ⁿ &nbsp;&nbsp;&nbsp; PV = FV / (1 + r)ⁿ <span>Future/Present Value</span></div>
+    <div class="formula">EAR = (1 + r_stated/m)ᵐ − 1 <span>Effective Annual Rate with m compounding periods</span></div>
+    <div class="formula">Geometric Mean = (∏xᵢ)^(1/n) = [(1+R₁)(1+R₂)…(1+Rₙ)]^(1/n) − 1 <span>For compound returns</span></div>
+    <div class="formula">CV = σ / μ <span>Coefficient of Variation (risk per unit of return)</span></div>
+    <div class="formula">Sharpe Ratio = (R_p − R_f) / σ_p <span>Excess return per unit of total risk</span></div>
+  </div>
+</div>
+
+<!-- ECON -->
+<div id="econ" class="topic-section">
+  <h2>🌐 Economics</h2>
+  <div class="weight-badge">Exam Weight: 8–12%</div>
+  <div class="study-grid">
+    <div class="study-card">
+      <h4>Demand &amp; Supply (Microeconomics)</h4>
+      <ul>
+        <li>Law of demand: price ↑ → quantity demanded ↓ (inverse relationship)</li>
+        <li>Elasticity of demand: |e| &gt; 1 = elastic; &lt;1 = inelastic; =1 = unit elastic</li>
+        <li>Price elasticity = %ΔQ / %ΔP</li>
+        <li>Substitute goods: cross-price elasticity &gt; 0</li>
+        <li>Complementary goods: cross-price elasticity &lt; 0</li>
+        <li>Normal goods: income elasticity &gt; 0; Inferior goods: &lt; 0</li>
+      </ul>
+    </div>
+    <div class="study-card">
+      <h4>Market Structures</h4>
+      <ul>
+        <li><strong>Perfect competition</strong>: price takers; P = MR = AR; economic profit → 0 long-run</li>
+        <li><strong>Monopoly</strong>: price setter; MR &lt; AR; charges P &gt; MC</li>
+        <li><strong>Oligopoly</strong>: few large firms; kinked demand curve; prisoner's dilemma</li>
+        <li><strong>Monopolistic competition</strong>: many firms, differentiated products; P &gt; MC long-run</li>
+        <li>Profit maximized: MR = MC for all structures</li>
+      </ul>
+    </div>
+    <div class="study-card">
+      <h4>Macroeconomics — Aggregate Demand/Supply</h4>
+      <ul>
+        <li>GDP = C + I + G + (X − M) (expenditure approach)</li>
+        <li>GDP = wages + rent + interest + profit (income approach)</li>
+        <li>Nominal GDP vs. Real GDP: deflate by price index</li>
+        <li>GDP Deflator = (Nominal GDP / Real GDP) × 100</li>
+        <li>Business cycle phases: expansion, peak, contraction, trough</li>
+        <li>Leading indicators: stock prices, building permits, money supply</li>
+      </ul>
+    </div>
+    <div class="study-card">
+      <h4>Monetary &amp; Fiscal Policy</h4>
+      <ul>
+        <li><strong>Monetary policy tools</strong>: open market operations, reserve requirements, policy rate</li>
+        <li>Expansionary monetary policy: lower rates → more lending → GDP ↑</li>
+        <li>Contractionary: raise rates to fight inflation</li>
+        <li><strong>Fiscal policy</strong>: government spending and taxation</li>
+        <li>Expansionary fiscal: increase G or cut taxes</li>
+        <li>Crowding-out effect: government borrowing pushes up interest rates</li>
+        <li>Quantity Theory of Money: MV = PQ</li>
+      </ul>
+    </div>
+    <div class="study-card">
+      <h4>International Trade &amp; FX</h4>
+      <ul>
+        <li>Absolute advantage vs. comparative advantage (opportunity cost)</li>
+        <li>Trade restrictions: tariffs, quotas, export subsidies</li>
+        <li>Balance of payments: current account + capital account + financial account = 0</li>
+        <li>Exchange rate: price of one currency in terms of another</li>
+        <li>Spot vs. forward exchange rates</li>
+        <li>Purchasing Power Parity (PPP): exchange rate adjusts to equalize price levels</li>
+        <li>Interest Rate Parity: forward premium = interest rate differential</li>
+      </ul>
+    </div>
+    <div class="study-card">
+      <h4>Inflation &amp; Unemployment</h4>
+      <ul>
+        <li>CPI = (Cost of basket current year / Cost of basket base year) × 100</li>
+        <li>Demand-pull inflation: too much money chasing too few goods</li>
+        <li>Cost-push inflation: supply shock raises production costs</li>
+        <li>Natural rate of unemployment = frictional + structural</li>
+        <li>Cyclical unemployment: due to recession</li>
+        <li>Phillips Curve: short-run inverse relationship between inflation and unemployment</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- FSA -->
+<div id="fsa" class="topic-section">
+  <h2>📋 Financial Statement Analysis</h2>
+  <div class="weight-badge">Exam Weight: 13–17%</div>
+  <div class="study-grid">
+    <div class="study-card">
+      <h4>Income Statement</h4>
+      <ul>
+        <li>Revenue − COGS = Gross Profit</li>
+        <li>Gross Profit − Operating Expenses = EBIT (Operating Income)</li>
+        <li>EBIT − Interest − Taxes = Net Income</li>
+        <li><strong>EPS</strong> = (Net Income − Preferred Dividends) / Weighted Avg. Common Shares</li>
+        <li>Diluted EPS includes options, warrants, convertibles</li>
+        <li>Operating leverage: high fixed costs → greater %ΔOperating Income for given %ΔRevenue</li>
+      </ul>
+    </div>
+    <div class="study-card">
+      <h4>Balance Sheet</h4>
+      <ul>
+        <li>Assets = Liabilities + Shareholders' Equity</li>
+        <li>Current assets: cash, receivables, inventory, prepaid</li>
+        <li>Long-term assets: PP&amp;E, intangibles, goodwill</li>
+        <li>Current liabilities: accounts payable, accrued liabilities, current portion of LT debt</li>
+        <li>Goodwill: only recognized in business combinations; not amortized (IFRS &amp; US GAAP); tested for impairment</li>
+        <li>Deferred tax: IFRS allows netting; US GAAP classifies by current/non-current</li>
+      </ul>
+    </div>
+    <div class="study-card">
+      <h4>Cash Flow Statement</h4>
+      <ul>
+        <li><strong>CFO</strong> (Operating): net income adjusted for non-cash items and working capital changes</li>
+        <li><strong>CFI</strong> (Investing): PP&amp;E purchases/sales, acquisitions</li>
+        <li><strong>CFF</strong> (Financing): debt issuance/repayment, equity issuance, dividends</li>
+        <li>Under IFRS: interest paid can be CFO or CFF; dividends paid can be CFO or CFF</li>
+        <li>Under US GAAP: interest paid = CFO; dividends paid = CFF</li>
+        <li>Free Cash Flow to Firm: FCFF = CFO + interest×(1−t) − capex</li>
+        <li>FCFE = CFO − capex + net borrowing</li>
+      </ul>
+    </div>
+    <div class="study-card">
+      <h4>Financial Ratios</h4>
+      <ul>
+        <li><strong>Liquidity</strong>: Current = CA/CL; Quick = (Cash+Receivables)/CL; Cash = Cash/CL</li>
+        <li><strong>Solvency</strong>: Debt/Equity, Debt/Assets, Interest Coverage = EBIT/Interest</li>
+        <li><strong>Profitability</strong>: Gross Margin, Net Margin, ROA = NI/Avg. Assets, ROE = NI/Avg. Equity</li>
+        <li><strong>DuPont</strong>: ROE = Net Margin × Asset Turnover × Equity Multiplier</li>
+        <li><strong>Efficiency</strong>: Asset Turnover = Revenue/Avg. Assets; Inventory Turnover = COGS/Avg. Inventory</li>
+        <li><strong>Days</strong>: Days Sales Outstanding = 365/Receivables Turnover</li>
+      </ul>
+    </div>
+    <div class="study-card">
+      <h4>Inventories (IFRS vs. US GAAP)</h4>
+      <ul>
+        <li><strong>FIFO</strong>: oldest costs expensed first; higher NI in rising prices</li>
+        <li><strong>LIFO</strong>: newest costs expensed first; lower NI; allowed under US GAAP only (not IFRS)</li>
+        <li><strong>Weighted Average</strong>: smooths price changes</li>
+        <li>LIFO Reserve: FIFO Inventory = LIFO Inventory + LIFO Reserve</li>
+        <li>LIFO liquidation: LIFO layers reduced → old low costs hit COGS → NI rises artificially</li>
+        <li>Write-down: IFRS allows reversal; US GAAP does not</li>
+      </ul>
+    </div>
+    <div class="study-card">
+      <h4>Long-lived Assets &amp; Depreciation</h4>
+      <ul>
+        <li><strong>Straight-line</strong>: equal charge each year</li>
+        <li><strong>DDB</strong> (Double-declining balance): 2/useful life × book value; higher early depreciation</li>
+        <li><strong>Units-of-production</strong>: based on actual usage</li>
+        <li>Capitalized vs. expensed: capitalizing raises assets, NI; expensing reduces NI immediately</li>
+        <li>Impairment: IFRS = recoverable amount; US GAAP = two-step test</li>
+        <li>Finance lease: lessee records asset + liability; higher D&amp;A and interest early</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- CORPORATE ISSUERS -->
+<div id="corp" class="topic-section">
+  <h2>🏢 Corporate Issuers</h2>
+  <div class="weight-badge">Exam Weight: 8–12%</div>
+  <div class="study-grid">
+    <div class="study-card">
+      <h4>Capital Structure &amp; Cost of Capital</h4>
+      <ul>
+        <li>WACC = (E/V)×r_e + (D/V)×r_d×(1−t)</li>
+        <li>Cost of equity (CAPM): r_e = r_f + β(r_m − r_f)</li>
+        <li>Cost of debt: r_d = YTM on new debt × (1 − tax rate) for after-tax</li>
+        <li>Optimal capital structure minimizes WACC</li>
+        <li>Modigliani-Miller (no taxes): capital structure irrelevant</li>
+        <li>MM with taxes: debt has tax shield → value increases with leverage</li>
+        <li>Static trade-off: balance tax shield vs. financial distress costs</li>
+      </ul>
+    </div>
+    <div class="study-card">
+      <h4>Dividends &amp; Share Repurchases</h4>
+      <ul>
+        <li>Regular cash dividend, special dividend, stock dividend, stock split</li>
+        <li>Share repurchase: EPS may increase (fewer shares); but price per share unchanged in theory</li>
+        <li>Stock dividend: increases shares, reduces price proportionally; no economic value transfer</li>
+        <li>Dividend irrelevance theory (MM): doesn't matter how profits are distributed</li>
+        <li>Signaling: dividend increase signals management confidence</li>
+        <li>Clientele effect: different investors prefer different payout policies</li>
+      </ul>
+    </div>
+    <div class="study-card">
+      <h4>Working Capital Management</h4>
+      <ul>
+        <li>Net Working Capital = Current Assets − Current Liabilities</li>
+        <li>Cash Conversion Cycle = DSO + DIO − DPO</li>
+        <li>DSO = 365 / Receivables Turnover (Days Sales Outstanding)</li>
+        <li>DIO = 365 / Inventory Turnover (Days Inventory Outstanding)</li>
+        <li>DPO = 365 / Payables Turnover (Days Payable Outstanding)</li>
+        <li>Shorter CCC = more efficient use of working capital</li>
+      </ul>
+    </div>
+    <div class="study-card">
+      <h4>Corporate Governance &amp; ESG</h4>
+      <ul>
+        <li>Agency relationship: principal (shareholders) and agents (managers)</li>
+        <li>Agency costs: monitoring costs, bonding costs, residual losses</li>
+        <li>Board of directors: independent directors preferred; audit, compensation, nomination committees</li>
+        <li>ESG: Environmental, Social, Governance factors in investment analysis</li>
+        <li>Stakeholders: shareholders, employees, customers, creditors, regulators</li>
+        <li>Shareholder rights: voting (proxy), preemption rights, right to receive dividends</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- EQUITY -->
+<div id="equity" class="topic-section">
+  <h2>📈 Equity Investments</h2>
+  <div class="weight-badge">Exam Weight: 10–12%</div>
+  <div class="study-grid">
+    <div class="study-card">
+      <h4>Market Efficiency (EMH)</h4>
+      <ul>
+        <li><strong>Weak form</strong>: current prices reflect all past price/volume data. Technical analysis cannot generate excess returns.</li>
+        <li><strong>Semi-strong form</strong>: prices reflect all publicly available information. Fundamental analysis cannot generate excess returns.</li>
+        <li><strong>Strong form</strong>: prices reflect all information (public + private). Even insiders cannot earn excess returns.</li>
+        <li>Anomalies: momentum, size, value, January effect — challenge semi-strong EMH</li>
+        <li>Behavioral finance: overconfidence, herding, loss aversion, anchoring</li>
+      </ul>
+    </div>
+    <div class="study-card">
+      <h4>Equity Valuation Methods</h4>
+      <ul>
+        <li><strong>DDM</strong>: P = D₁ / (r − g) (Gordon Growth Model; r &gt; g required)</li>
+        <li><strong>P/E ratio</strong>: P₀ = EPS₁ × (D/E) / (r − g)</li>
+        <li><strong>P/B ratio</strong>: price to book value; ROE &gt; r → P/B &gt; 1</li>
+        <li><strong>P/S ratio</strong>: useful for loss-making firms</li>
+        <li><strong>EV/EBITDA</strong>: enterprise value multiple; capital structure neutral</li>
+        <li>Justified P/E: based on fundamentals; compare with market P/E</li>
+      </ul>
+    </div>
+    <div class="study-card">
+      <h4>Industry &amp; Company Analysis</h4>
+      <ul>
+        <li>Porter's Five Forces: rivalry, supplier power, buyer power, new entrants, substitutes</li>
+        <li>Industry life cycle: embryonic, growth, shakeout, mature, declining</li>
+        <li>Cyclical industries: revenues correlated with business cycle (autos, steel)</li>
+        <li>Defensive industries: less sensitive to cycle (utilities, healthcare)</li>
+        <li>Competitive advantage: cost leadership, product differentiation</li>
+        <li>Economic moat: durable competitive advantage protecting profits</li>
+      </ul>
+    </div>
+    <div class="study-card">
+      <h4>Equity Securities Overview</h4>
+      <ul>
+        <li>Common shares: residual claim, voting rights, limited liability</li>
+        <li>Preferred shares: fixed dividend, priority over common in liquidation, no/limited voting</li>
+        <li>Depository receipts: ADR (US), GDR (global) — represent foreign shares</li>
+        <li>Primary market: IPO, rights offerings, private placements</li>
+        <li>Secondary market: exchanges, OTC, dark pools</li>
+        <li>Short selling: borrow and sell; profit if price falls; unlimited loss potential</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- FIXED INCOME -->
+<div id="fi" class="topic-section">
+  <h2>💳 Fixed Income</h2>
+  <div class="weight-badge">Exam Weight: 10–12%</div>
+  <div class="study-grid">
+    <div class="study-card">
+      <h4>Bond Fundamentals</h4>
+      <ul>
+        <li>Par (face) value, coupon rate, maturity, yield</li>
+        <li>Bond price = PV of coupons + PV of par value</li>
+        <li>Discount bond: coupon rate &lt; YTM → price &lt; par</li>
+        <li>Premium bond: coupon rate &gt; YTM → price &gt; par</li>
+        <li>YTM = IRR of bond cash flows; assumes coupons reinvested at YTM</li>
+        <li>Current yield = Annual coupon / Price</li>
+      </ul>
+    </div>
+    <div class="study-card">
+      <h4>Duration &amp; Convexity</h4>
+      <ul>
+        <li><strong>Macaulay Duration</strong>: weighted average time to receive cash flows</li>
+        <li><strong>Modified Duration</strong>: MD = Macaulay D / (1 + y/m); %ΔP ≈ −MD × Δy</li>
+        <li><strong>Money Duration (DV01)</strong>: dollar change for 1bp change in yield</li>
+        <li><strong>Convexity</strong>: adjusts duration estimate for curvature; always positive for option-free bonds</li>
+        <li>%ΔP ≈ −MD×Δy + ½×Convexity×(Δy)²</li>
+        <li>Callable bonds: negative convexity at low yields</li>
+      </ul>
+    </div>
+    <div class="study-card">
+      <h4>Yield Measures &amp; Term Structure</h4>
+      <ul>
+        <li>Spot rate: yield on zero-coupon bond to a given maturity</li>
+        <li>Forward rate: implied future short-term rate</li>
+        <li>Yield curve shapes: normal (upward), flat, inverted (often signals recession)</li>
+        <li>Expectations theory: long rates = average of expected future short rates</li>
+        <li>Liquidity preference: long rates include liquidity premium</li>
+        <li>Credit spread = YTM bond − YTM benchmark (Treasury)</li>
+      </ul>
+    </div>
+    <div class="study-card">
+      <h4>Credit Analysis</h4>
+      <ul>
+        <li>Investment grade: BBB−/Baa3 and above; high yield: BB+/Ba1 and below</li>
+        <li>Credit risk components: default probability, loss given default, expected loss</li>
+        <li>Recovery rate = 1 − loss severity</li>
+        <li>4 C's of credit: Character, Capacity, Covenants, Collateral</li>
+        <li>Covenants: affirmative (must do) and negative (must not do)</li>
+        <li>Secured bonds &gt; senior unsecured &gt; subordinated in default priority</li>
+      </ul>
+    </div>
+  </div>
+  <div class="key-formulas">
+    <h4>Key Formulas</h4>
+    <div class="formula">Price = Σ [Coupon / (1+y)ᵗ] + Par / (1+y)ᴺ <span>Bond Pricing</span></div>
+    <div class="formula">Modified Duration = Macaulay Duration / (1 + y/m) <span>Interest rate sensitivity</span></div>
+    <div class="formula">%ΔP ≈ −ModDur × Δy + ½ × Convexity × (Δy)² <span>Price change approximation</span></div>
+    <div class="formula">DV01 = Modified Duration × Price × 0.0001 <span>Dollar value of 1 basis point</span></div>
+  </div>
+</div>
+
+<!-- DERIVATIVES -->
+<div id="deriv" class="topic-section">
+  <h2>🔄 Derivatives</h2>
+  <div class="weight-badge">Exam Weight: 5–8%</div>
+  <div class="study-grid">
+    <div class="study-card">
+      <h4>Forwards &amp; Futures</h4>
+      <ul>
+        <li><strong>Forward contract</strong>: OTC, customized, counterparty risk, settled at expiration</li>
+        <li><strong>Futures contract</strong>: exchange-traded, standardized, marked to market daily, margined</li>
+        <li>Forward price: F₀ = S₀ × (1 + r)ᵀ (no carry costs)</li>
+        <li>With costs/income: F₀ = (S₀ + PV(costs) − PV(income)) × (1 + r)ᵀ</li>
+        <li>Long position: profits when price rises; short: profits when price falls</li>
+        <li>Contango: futures &gt; spot; Backwardation: futures &lt; spot</li>
+      </ul>
+    </div>
+    <div class="study-card">
+      <h4>Options</h4>
+      <ul>
+        <li><strong>Call option</strong>: right to buy; payoff = max(S − X, 0)</li>
+        <li><strong>Put option</strong>: right to sell; payoff = max(X − S, 0)</li>
+        <li>American options: exercised any time; European: only at expiration</li>
+        <li>Put-Call Parity: C − P = S₀ − X/(1+r)ᵀ (European)</li>
+        <li>Option value = intrinsic value + time value</li>
+        <li>In-the-money call: S &gt; X; ITM put: S &lt; X</li>
+      </ul>
+    </div>
+    <div class="study-card">
+      <h4>Swaps</h4>
+      <ul>
+        <li>Agreement to exchange cash flows based on notional principal</li>
+        <li><strong>Interest rate swap</strong>: fixed for floating; fixed-rate payer profits when rates rise</li>
+        <li><strong>Currency swap</strong>: exchange principal and interest in different currencies</li>
+        <li><strong>Equity swap</strong>: exchange equity returns for fixed/floating rate</li>
+        <li>Plain vanilla swap: most common type (fixed vs. SOFR/LIBOR)</li>
+        <li>Swaps effectively = series of forward contracts</li>
+      </ul>
+    </div>
+    <div class="study-card">
+      <h4>Risk Management Applications</h4>
+      <ul>
+        <li>Hedging: reduces exposure to unwanted risk; can be long or short hedge</li>
+        <li>Protective put: long stock + long put = downside protection</li>
+        <li>Covered call: long stock + short call = income from premium; caps upside</li>
+        <li>Delta: change in option price for small change in underlying; 0 to 1 for calls</li>
+        <li>Greeks: Delta, Gamma, Vega, Theta, Rho</li>
+        <li>VaR: maximum loss at given confidence level over specific period</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ALTS -->
+<div id="alts" class="topic-section">
+  <h2>🏗️ Alternative Investments</h2>
+  <div class="weight-badge">Exam Weight: 5–8%</div>
+  <div class="study-grid">
+    <div class="study-card">
+      <h4>Real Estate</h4>
+      <ul>
+        <li>Direct real estate: physical properties (residential, commercial, industrial)</li>
+        <li>Indirect: REITs, mortgage-backed securities, commingled real estate funds</li>
+        <li>Cap Rate = NOI / Property Value (used for valuation)</li>
+        <li>NOI = Gross Rental Income − Vacancy − Operating Expenses</li>
+        <li>Characteristics: illiquid, heterogeneous, high transaction costs, leverage common</li>
+        <li>REITs: required to distribute 90%+ of taxable income; publicly traded REITs are liquid</li>
+      </ul>
+    </div>
+    <div class="study-card">
+      <h4>Private Equity</h4>
+      <ul>
+        <li><strong>Venture Capital (VC)</strong>: early-stage companies; high risk/return; staged financing</li>
+        <li><strong>Buyout (LBO)</strong>: acquire mature company, use leverage; exit via IPO or sale</li>
+        <li><strong>Mezzanine</strong>: hybrid debt/equity; subordinated debt with equity options</li>
+        <li>J-curve effect: negative returns early (fees, write-downs), positive later</li>
+        <li>Management fee: ~2% of committed capital; carried interest: ~20% of profits above hurdle</li>
+        <li>IRR is primary performance measure; also DPI and TVPI</li>
+      </ul>
+    </div>
+    <div class="study-card">
+      <h4>Hedge Funds</h4>
+      <ul>
+        <li>Strategies: Long/short equity, market neutral, global macro, event-driven, arbitrage</li>
+        <li>2-and-20 fee structure: 2% management fee + 20% performance fee</li>
+        <li>High-water mark: performance fees only on new profits above previous peak</li>
+        <li>Lock-up period: investors cannot redeem for set period (e.g., 1 year)</li>
+        <li>Leverage and derivatives widely used</li>
+        <li>Limited transparency; often offshore domicile</li>
+      </ul>
+    </div>
+    <div class="study-card">
+      <h4>Commodities &amp; Infrastructure</h4>
+      <ul>
+        <li>Commodity returns: spot return + roll return + collateral return</li>
+        <li>Contango → negative roll return; backwardation → positive roll return</li>
+        <li>Infrastructure: toll roads, airports, utilities; inflation-linked, long-duration</li>
+        <li>Commodities: inflation hedge, diversification benefit, low correlation with stocks/bonds</li>
+        <li>Storage costs, convenience yield affect pricing</li>
+        <li>Timber: biological growth adds return component</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- PORTFOLIO MANAGEMENT -->
+<div id="pm" class="topic-section">
+  <h2>📂 Portfolio Management</h2>
+  <div class="weight-badge">Exam Weight: 5–8%</div>
+  <div class="study-grid">
+    <div class="study-card">
+      <h4>Modern Portfolio Theory (MPT)</h4>
+      <ul>
+        <li>Investors are rational, risk-averse; prefer higher return for same risk</li>
+        <li>Diversification reduces unsystematic (idiosyncratic) risk, not systematic</li>
+        <li>Portfolio variance: σ²_p = w₁²σ₁² + w₂²σ₂² + 2w₁w₂Cov(1,2)</li>
+        <li>Correlation of −1: full risk elimination possible</li>
+        <li>Efficient frontier: portfolios with maximum return for given risk</li>
+        <li>Minimum variance portfolio: lowest risk portfolio on the frontier</li>
+      </ul>
+    </div>
+    <div class="study-card">
+      <h4>CAPM</h4>
+      <ul>
+        <li>E(R_i) = R_f + β_i × [E(R_m) − R_f]</li>
+        <li>Beta: systematic risk; β = Cov(i, m) / Var(m)</li>
+        <li>β = 1: same risk as market; &gt;1: more volatile; &lt;1: less volatile</li>
+        <li>Security Market Line (SML): plots expected return vs. beta</li>
+        <li>Alpha: actual return − CAPM expected return (Jensen's alpha)</li>
+        <li>Positive alpha = outperformance; negative = underperformance</li>
+      </ul>
+    </div>
+    <div class="study-card">
+      <h4>Risk &amp; Return Measures</h4>
+      <ul>
+        <li>Sharpe Ratio = (R_p − R_f) / σ_p (total risk)</li>
+        <li>Treynor Ratio = (R_p − R_f) / β_p (systematic risk)</li>
+        <li>Information Ratio = Active Return / Tracking Error</li>
+        <li>M² (M-squared): Sharpe ratio adjusted to match market volatility</li>
+        <li>Maximum drawdown: largest peak-to-trough decline</li>
+        <li>Sortino ratio: uses downside deviation; only penalizes downside</li>
+      </ul>
+    </div>
+    <div class="study-card">
+      <h4>Investment Policy Statement (IPS)</h4>
+      <ul>
+        <li>IPS: formal document governing investment management</li>
+        <li>Return objective: absolute or relative; required vs. desired</li>
+        <li>Risk tolerance: ability (financial capacity) vs. willingness (psychological)</li>
+        <li>Constraints (TTLLU): Time horizon, Taxes, Liquidity needs, Legal/regulatory, Unique circumstances</li>
+        <li>Strategic asset allocation: long-term target weights</li>
+        <li>Tactical asset allocation: short-term deviations from strategic targets</li>
+      </ul>
+    </div>
+  </div>
+  <div class="key-formulas">
+    <h4>Key Formulas</h4>
+    <div class="formula">E(R_i) = R_f + β × [E(R_m) − R_f] <span>CAPM — Capital Asset Pricing Model</span></div>
+    <div class="formula">σ²_p = w₁²σ₁² + w₂²σ₂² + 2w₁w₂ρ₁₂σ₁σ₂ <span>Two-asset portfolio variance</span></div>
+    <div class="formula">Sharpe = (R_p − R_f) / σ_p &nbsp;&nbsp;&nbsp; Treynor = (R_p − R_f) / β <span>Risk-adjusted performance measures</span></div>
+    <div class="formula">β = Cov(R_i, R_m) / Var(R_m) = ρ_im × (σ_i / σ_m) <span>Beta calculation</span></div>
+  </div>
+</div>
+
+</div><!-- end topics-content -->
+
+<footer class="footer">
+  <div class="container">
+    <p>CFA Level 1 Prep &mdash; CFA® is a registered trademark of CFA Institute.</p>
+  </div>
+</footer>
+
+<script>
+function showTopic(id, btn) {
+  document.querySelectorAll('.topic-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  document.getElementById(id).scrollIntoView({behavior:'smooth', block:'start'});
+}
+// Handle hash on load
+window.addEventListener('load', () => {
+  const hash = window.location.hash.replace('#','');
+  if(hash) {
+    const btn = [...document.querySelectorAll('.tab-btn')].find(b => b.getAttribute('onclick')?.includes("'"+hash+"'"));
+    if(btn) showTopic(hash, btn);
+  }
+});
+</script>
+</body>
+</html>

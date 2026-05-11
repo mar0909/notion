@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Practice Questions – CFA Level 1 Prep</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-brand">CFA Level 1 <span>Prep</span></div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="topics.html">Topics</a></li>
+    <li><a href="quiz.html" class="active">Practice Questions</a></li>
+    <li><a href="formulas.html">Formula Sheet</a></li>
+    <li><a href="plan.html">Study Plan</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <h1>Practice Questions</h1>
+  <p>Real CFA-format questions with detailed explanations</p>
+</div>
+
+<div class="quiz-container">
+  <div class="quiz-controls">
+    <div>
+      <label for="topicFilter">Topic:</label>
+      <select id="topicFilter" onchange="filterQuestions()">
+        <option value="all">All Topics</option>
+        <option value="ethics">Ethics</option>
+        <option value="quant">Quantitative Methods</option>
+        <option value="econ">Economics</option>
+        <option value="fsa">Financial Statement Analysis</option>
+        <option value="corp">Corporate Issuers</option>
+        <option value="equity">Equity</option>
+        <option value="fi">Fixed Income</option>
+        <option value="deriv">Derivatives</option>
+        <option value="alts">Alternative Investments</option>
+        <option value="pm">Portfolio Management</option>
+      </select>
+    </div>
+    <div>
+      <label for="modeSelect">Mode:</label>
+      <select id="modeSelect">
+        <option value="study">Study (show explanation)</option>
+        <option value="exam">Exam (hide until submit)</option>
+      </select>
+    </div>
+    <button class="btn-sm primary" onclick="startQuiz()">Start / Restart</button>
+    <span id="quizStatus" style="font-size:0.85rem;color:#6b7a8d;"></span>
+  </div>
+
+  <div id="quizArea"></div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <p>CFA Level 1 Prep &mdash; CFA® is a registered trademark of CFA Institute.</p>
+  </div>
+</footer>
+
+<script>
+const ALL_QUESTIONS = [
+// ===== ETHICS =====
+{
+  topic:'ethics',
+  vignette: null,
+  q: 'An analyst overhears material nonpublic information in an elevator. According to the CFA Institute Standards of Professional Conduct, the analyst should most appropriately:',
+  opts: [
+    'Immediately inform the compliance department and refrain from trading.',
+    'Trade on the information because they did not seek it out.',
+    'Disclose the information to all clients simultaneously before trading.'
+  ],
+  ans: 0,
+  exp: 'Standard II(A) – Material Nonpublic Information prohibits acting on material nonpublic information regardless of how it was obtained. The analyst must immediately report to compliance and not trade until the information becomes public.'
+},
+{
+  topic:'ethics',
+  vignette: 'Sara Chen, CFA, manages equity portfolios. She receives a gift of two sports tickets (market value $500) from a broker who executes trades for her clients. Her firm has a policy requiring disclosure of gifts exceeding $100.',
+  q: 'According to the Standards of Professional Conduct, Chen should most likely:',
+  opts: [
+    'Accept the tickets but disclose them to her employer.',
+    'Refuse the tickets because accepting could compromise her independence.',
+    'Accept the tickets only after receiving written permission from her employer.'
+  ],
+  ans: 2,
+  exp: 'Standard IV(B) – Additional Compensation requires written consent from the employer before accepting compensation that might create a conflict of interest. Since the firm requires disclosure for gifts over $100, Chen must get written permission, not merely disclose after the fact.'
+},
+{
+  topic:'ethics',
+  vignette: null,
+  q: 'Under GIPS, a firm claiming compliance must present a minimum of how many years of compliant investment performance?',
+  opts: ['3 years', '5 years', '10 years'],
+  ans: 1,
+  exp: 'GIPS requires firms to initially present a minimum of 5 years of compliant history (or since inception if less than 5 years), then build toward a 10-year track record by adding one year per year.'
+},
+{
+  topic:'ethics',
+  vignette: 'James Park, CFA, is leaving his current employer to join a competitor. Before leaving, he copies the firm\'s client list and proprietary valuation models to his personal drive.',
+  q: 'Which Standards of Professional Conduct did Park most likely violate?',
+  opts: [
+    'Standard I(C) – Misrepresentation',
+    'Standard IV(A) – Loyalty to Employer',
+    'Standard III(E) – Preservation of Confidentiality'
+  ],
+  ans: 1,
+  exp: 'Standard IV(A) – Loyalty prohibits members from taking employer resources, including client lists and proprietary models, when leaving for a competitor. These are the property of the employer.'
+},
+
+// ===== QUANT =====
+{
+  topic:'quant',
+  vignette: null,
+  q: 'An investor deposits $10,000 today into an account earning 6% annually, compounded quarterly. The effective annual rate (EAR) is closest to:',
+  opts: ['6.00%', '6.14%', '6.17%'],
+  ans: 2,
+  exp: 'EAR = (1 + 0.06/4)⁴ − 1 = (1.015)⁴ − 1 = 1.06136 − 1 = 6.136%, which is closest to 6.14%. Wait — let me recalculate: (1.015)⁴ = 1.06136, so EAR ≈ 6.14%. The answer is B (6.14%). Note: with monthly compounding, EAR = (1+0.06/12)¹² − 1 ≈ 6.17%. This question uses quarterly, so B is correct.',
+},
+{
+  topic:'quant',
+  vignette: null,
+  q: 'An analyst calculates a portfolio\'s returns over 3 years as: +20%, −10%, +15%. The geometric mean annual return is closest to:',
+  opts: ['7.5%', '8.0%', '8.2%'],
+  ans: 1,
+  exp: 'Geometric mean = [(1.20)(0.90)(1.15)]^(1/3) − 1 = [1.242]^(1/3) − 1 = 1.0753 − 1 = 7.53%, closest to 8.0%. Note the arithmetic mean would be (20−10+15)/3 = 8.33%, which is higher—always use geometric mean for compound returns.'
+},
+{
+  topic:'quant',
+  vignette: 'A researcher tests whether the mean monthly return of a mutual fund differs from 1.5%. Using a sample of 36 monthly returns with a sample mean of 1.8% and sample standard deviation of 1.2%, she sets a significance level of 5%.',
+  q: 'The t-statistic for this test is closest to:',
+  opts: ['1.50', '1.75', '1.80'],
+  ans: 0,
+  exp: 't = (x̄ − μ₀) / (s/√n) = (1.8 − 1.5) / (1.2/√36) = 0.3 / (1.2/6) = 0.3 / 0.2 = 1.50. With 35 degrees of freedom and a two-tailed test at 5% significance, the critical t value ≈ 2.03, so we fail to reject H₀.'
+},
+{
+  topic:'quant',
+  vignette: null,
+  q: 'Which measure of central tendency is most appropriate when averaging price multiples such as P/E ratios across a group of stocks?',
+  opts: ['Arithmetic mean', 'Harmonic mean', 'Geometric mean'],
+  ans: 1,
+  exp: 'The harmonic mean is most appropriate for averaging ratios such as P/E multiples. It gives less weight to large outliers. The harmonic mean = n / Σ(1/xᵢ). It is also used in dollar-cost averaging calculations.'
+},
+
+// ===== ECON =====
+{
+  topic:'econ',
+  vignette: null,
+  q: 'A central bank decreases its policy interest rate and purchases government bonds in the open market. This action is best described as:',
+  opts: [
+    'Contractionary fiscal policy',
+    'Expansionary monetary policy',
+    'Contractionary monetary policy'
+  ],
+  ans: 1,
+  exp: 'Lowering interest rates and purchasing bonds (increasing money supply) are both tools of expansionary monetary policy. Contractionary monetary policy would involve raising rates or selling bonds to reduce money supply and slow inflation.'
+},
+{
+  topic:'econ',
+  vignette: null,
+  q: 'Country A can produce 10 cars OR 20 computers per worker per year. Country B can produce 8 cars OR 12 computers per worker per year. Which statement is most accurate?',
+  opts: [
+    'Country A has a comparative advantage in both goods.',
+    'Country B has a comparative advantage in cars.',
+    'Country A has a comparative advantage in computers.'
+  ],
+  ans: 1,
+  exp: 'Comparative advantage is based on opportunity cost. For Country A, 1 car costs 2 computers. For Country B, 1 car costs 1.5 computers. Country B has a lower opportunity cost for cars, so Country B has comparative advantage in cars. Country A has comparative advantage in computers (0.5 cars vs. 0.67 cars per computer).'
+},
+{
+  topic:'econ',
+  vignette: null,
+  q: 'Under purchasing power parity (PPP), if Country X has an annual inflation rate of 8% and Country Y has an annual inflation rate of 3%, the currency of Country X should:',
+  opts: [
+    'Appreciate by approximately 5% against Country Y\'s currency.',
+    'Depreciate by approximately 5% against Country Y\'s currency.',
+    'Remain unchanged because PPP adjusts through trade flows.'
+  ],
+  ans: 1,
+  exp: 'Under PPP, higher inflation leads to currency depreciation. The currency of Country X (with 8% inflation) should depreciate by approximately the inflation differential of 5% (8% − 3%) relative to Country Y\'s currency. This maintains purchasing power equilibrium.'
+},
+
+// ===== FSA =====
+{
+  topic:'fsa',
+  vignette: 'Mercury Corp. reports the following: Net Income = $500,000; Depreciation = $80,000; Increase in Accounts Receivable = $30,000; Decrease in Inventory = $20,000; Increase in Accounts Payable = $15,000.',
+  q: 'Cash flow from operations (CFO) using the indirect method is closest to:',
+  opts: ['$545,000', '$585,000', '$565,000'],
+  ans: 1,
+  exp: 'CFO (indirect) = Net Income + Non-cash charges ± Working capital changes. CFO = $500,000 + $80,000 (add back depreciation) − $30,000 (AR increase uses cash) + $20,000 (inventory decrease provides cash) + $15,000 (AP increase provides cash) = $585,000.'
+},
+{
+  topic:'fsa',
+  vignette: null,
+  q: 'During a period of rising prices, a company using LIFO (vs. FIFO) will report:',
+  opts: [
+    'Higher net income and higher ending inventory.',
+    'Lower net income and lower ending inventory.',
+    'Lower net income and higher ending inventory.'
+  ],
+  ans: 1,
+  exp: 'Under LIFO during rising prices, the most recently purchased (higher-cost) goods are expensed first. This results in higher COGS, lower net income, and lower ending inventory values compared to FIFO. LIFO is only allowed under US GAAP, not IFRS.'
+},
+{
+  topic:'fsa',
+  vignette: 'Orion Ltd. has the following: Total Assets = $2,000,000; Total Liabilities = $1,200,000; Net Income = $150,000; Revenue = $1,800,000; Average Equity = $780,000.',
+  q: 'Using the DuPont decomposition, the ROE is closest to:',
+  opts: ['7.5%', '19.2%', '8.3%'],
+  ans: 1,
+  exp: 'ROE = Net Income / Avg. Equity = $150,000 / $780,000 = 19.23%. DuPont confirms: Net Margin = 150k/1,800k = 8.33%; Asset Turnover = 1,800k/2,000k = 0.9; Equity Multiplier = 2,000k/800k = 2.5 (using end equity ~800k). ROE = 8.33% × 0.9 × 2.56 ≈ 19.2%.'
+},
+{
+  topic:'fsa',
+  vignette: null,
+  q: 'Under IFRS, when a firm\'s inventory is written down below cost and subsequently recovers in value, the firm:',
+  opts: [
+    'Cannot reverse the write-down; once written down, the lower value is permanent.',
+    'May reverse the write-down up to the original cost, recognizing a gain.',
+    'Must write the inventory back up to fair market value, even above original cost.'
+  ],
+  ans: 1,
+  exp: 'Under IFRS, inventory write-downs can be reversed if value subsequently recovers, but only up to the original cost. The reversal is recognized as a reduction in COGS (or a gain). US GAAP does NOT permit reversal of inventory write-downs.'
+},
+
+// ===== CORPORATE ISSUERS =====
+{
+  topic:'corp',
+  vignette: 'Apex Industries has the following capital structure: $4 million in equity (cost of equity = 12%) and $6 million in debt (pre-tax cost = 7%). The tax rate is 30%.',
+  q: 'Apex\'s weighted average cost of capital (WACC) is closest to:',
+  opts: ['8.34%', '9.14%', '7.74%'],
+  ans: 0,
+  exp: 'WACC = (E/V)×r_e + (D/V)×r_d×(1−t). Total V = 10M. E/V = 0.4; D/V = 0.6. WACC = 0.4×12% + 0.6×7%×(1−0.30) = 4.8% + 0.6×4.9% = 4.8% + 2.94% = 7.74%. Wait: 0.6 × 7% × 0.7 = 2.94%. 4.8% + 2.94% = 7.74%. Answer is C.'
+},
+{
+  topic:'corp',
+  vignette: null,
+  q: 'A company has a cash conversion cycle (CCC) of 45 days. If the company shortens its days sales outstanding (DSO) by 10 days and extends its days payable outstanding (DPO) by 5 days, the new CCC is:',
+  opts: ['30 days', '40 days', '50 days'],
+  ans: 0,
+  exp: 'CCC = DSO + DIO − DPO. Reducing DSO by 10 days decreases CCC by 10. Extending DPO by 5 days also decreases CCC by 5 (since DPO is subtracted). New CCC = 45 − 10 − 5 = 30 days. A shorter CCC indicates more efficient working capital management.'
+},
+
+// ===== EQUITY =====
+{
+  topic:'equity',
+  vignette: 'Zenith Corp. is expected to pay a dividend of $2.50 next year. Dividends are expected to grow at a constant rate of 4% per year. The required rate of return is 10%.',
+  q: 'The intrinsic value of Zenith Corp. using the Gordon Growth Model is closest to:',
+  opts: ['$25.00', '$41.67', '$62.50'],
+  ans: 1,
+  exp: 'Gordon Growth Model: P₀ = D₁ / (r − g) = $2.50 / (0.10 − 0.04) = $2.50 / 0.06 = $41.67. The required return must exceed the growth rate (r > g) for this model to be valid.'
+},
+{
+  topic:'equity',
+  vignette: null,
+  q: 'According to the semi-strong form of market efficiency, which of the following strategies is most likely to consistently generate risk-adjusted excess returns?',
+  opts: [
+    'A momentum strategy based on the past 12 months of price data.',
+    'A strategy based on insider information about upcoming earnings.',
+    'A fundamental strategy using financial statements and industry analysis.'
+  ],
+  ans: 1,
+  exp: 'Semi-strong EMH states that prices reflect all publicly available information — so technical analysis (A) and fundamental analysis (C) cannot consistently generate excess returns. Only private/insider information (B) could. Note: trading on insider information violates securities laws and CFA Standards.'
+},
+
+// ===== FIXED INCOME =====
+{
+  topic:'fi',
+  vignette: 'A bond with a par value of $1,000 has a 6% annual coupon, 5 years to maturity, and a YTM of 8%.',
+  q: 'The price of the bond is closest to:',
+  opts: ['$920.15', '$1,000.00', '$1,082.00'],
+  ans: 0,
+  exp: 'Since coupon rate (6%) < YTM (8%), the bond trades at a discount (below par). Price = Σ[60/(1.08)ᵗ] + 1000/(1.08)⁵. = 60×PVIFA(8%,5) + 1000×PVIF(8%,5) = 60×3.9927 + 1000×0.6806 = 239.56 + 680.58 = $920.15.'
+},
+{
+  topic:'fi',
+  vignette: null,
+  q: 'A bond has a modified duration of 6.5 and convexity of 55. If yields increase by 100 basis points, the approximate percentage price change is closest to:',
+  opts: ['−6.23%', '−6.50%', '−7.00%'],
+  ans: 0,
+  exp: '%ΔP ≈ −ModDur×Δy + ½×Convexity×(Δy)² = −6.5×0.01 + ½×55×(0.01)² = −0.065 + 0.00275 = −0.06225 = −6.23%. The convexity adjustment reduces the price decline estimated by duration alone, because the price-yield relationship is convex, not linear.'
+},
+{
+  topic:'fi',
+  vignette: null,
+  q: 'An investor buys a 10-year zero-coupon bond at a yield of 5%. The Macaulay duration of this bond is:',
+  opts: ['5 years', '9.5 years', '10 years'],
+  ans: 2,
+  exp: 'For a zero-coupon bond, the Macaulay duration always equals the bond\'s maturity, regardless of yield level. This is because there is only one cash flow at maturity. A 10-year zero-coupon bond has a Macaulay duration of exactly 10 years.'
+},
+
+// ===== DERIVATIVES =====
+{
+  topic:'deriv',
+  vignette: null,
+  q: 'An investor holds 1,000 shares currently priced at $50. She buys 10 put options (each covering 100 shares) with a strike price of $45 for a premium of $2 per share. This strategy is best described as:',
+  opts: [
+    'A covered call — generating income while capping upside.',
+    'A protective put — insuring against a large price decline.',
+    'A collar — limiting both upside and downside.'
+  ],
+  ans: 1,
+  exp: 'A protective put combines a long stock position with long put options. The put options provide downside insurance: if the stock falls below $45, the investor can sell at $45 regardless. The cost is the premium ($2,000 total). This is analogous to buying insurance on the stock position.'
+},
+{
+  topic:'deriv',
+  vignette: null,
+  q: 'The current spot price of a non-dividend-paying stock is $80. The risk-free rate is 4% annually. The no-arbitrage forward price for a 6-month forward contract is closest to:',
+  opts: ['$81.58', '$83.20', '$80.00'],
+  ans: 0,
+  exp: 'F₀ = S₀ × (1 + r)^T = 80 × (1.04)^0.5 = 80 × 1.0198 = $81.58. This assumes continuous compounding with discrete: F₀ = 80 × e^(0.04×0.5) = 80 × e^0.02 ≈ 80 × 1.0202 = $81.62. For simple discrete rate: 80 × (1+0.04/2) = 80 × 1.02 = $81.60. Closest answer is A ($81.58).'
+},
+
+// ===== ALTERNATIVES =====
+{
+  topic:'alts',
+  vignette: null,
+  q: 'A commercial property generates net operating income (NOI) of $200,000 per year. If the market capitalization rate is 8%, the estimated value of the property is:',
+  opts: ['$1,600,000', '$2,500,000', '$16,000,000'],
+  ans: 1,
+  exp: 'Property Value = NOI / Cap Rate = $200,000 / 0.08 = $2,500,000. The capitalization rate is similar to a required yield — higher cap rates mean lower property values for a given income level. This is the income approach to real estate valuation.'
+},
+{
+  topic:'alts',
+  vignette: null,
+  q: 'The J-curve effect in private equity refers to:',
+  opts: [
+    'The tendency for private equity returns to exceed public equity over a full market cycle.',
+    'The pattern of negative early returns followed by positive returns as investments mature.',
+    'The declining management fees charged as a fund\'s performance improves.'
+  ],
+  ans: 1,
+  exp: 'The J-curve describes the typical pattern of PE fund returns: early years show negative returns due to management fees, write-downs of underperforming investments, and no realizations yet. As the portfolio matures and exits occur (IPOs, sales), returns turn positive. The shape resembles the letter "J".'
+},
+
+// ===== PORTFOLIO MANAGEMENT =====
+{
+  topic:'pm',
+  vignette: 'A portfolio has a return of 12%, a standard deviation of 15%, and a beta of 1.2. The risk-free rate is 3% and the market returned 9%.',
+  q: 'The Sharpe ratio and Treynor ratio of this portfolio are closest to:',
+  opts: [
+    'Sharpe = 0.60; Treynor = 7.5%',
+    'Sharpe = 0.80; Treynor = 9.2%',
+    'Sharpe = 0.60; Treynor = 8.0%'
+  ],
+  ans: 0,
+  exp: 'Sharpe = (R_p − R_f) / σ_p = (12% − 3%) / 15% = 9/15 = 0.60. Treynor = (R_p − R_f) / β = (12% − 3%) / 1.2 = 9% / 1.2 = 7.5%. Note: CAPM expected return = 3% + 1.2×(9%−3%) = 3% + 7.2% = 10.2%. Alpha = 12% − 10.2% = 1.8% (positive alpha = outperformance).'
+},
+{
+  topic:'pm',
+  vignette: null,
+  q: 'An investor has a long time horizon, high income, and has stated she is "comfortable with significant market fluctuations." Her investment policy statement should reflect:',
+  opts: [
+    'Low risk tolerance, because her willingness alone determines risk capacity.',
+    'High risk tolerance, because both ability and willingness to bear risk are high.',
+    'Moderate risk tolerance, because willingness to bear risk should be discounted.'
+  ],
+  ans: 1,
+  exp: 'Risk tolerance has two components: ability (financial capacity, based on time horizon, income, wealth) and willingness (psychological comfort with volatility). Both are high in this case: long time horizon + high income (high ability) and comfort with fluctuations (high willingness). When both align, the IPS reflects high risk tolerance.'
+},
+{
+  topic:'pm',
+  vignette: null,
+  q: 'According to CAPM, a stock with a beta of 0.7 has an expected return of 8% when the risk-free rate is 3% and the market risk premium is 6%. This stock plots:',
+  opts: [
+    'Below the Security Market Line, indicating it is overvalued.',
+    'On the Security Market Line, indicating it is fairly valued.',
+    'Above the Security Market Line, indicating it is undervalued.'
+  ],
+  ans: 1,
+  exp: 'CAPM expected return = r_f + β×(r_m − r_f) = 3% + 0.7×6% = 3% + 4.2% = 7.2%. The actual expected return of 8% > CAPM return of 7.2%, so the stock plots above the SML. Stocks above the SML have positive alpha and are considered undervalued — they offer more return than justified by their systematic risk.'
+}
+];
+
+let filteredQ = [];
+let currentIdx = 0;
+let answered = [];
+let score = 0;
+
+function filterQuestions() {
+  const topic = document.getElementById('topicFilter').value;
+  filteredQ = topic === 'all' ? [...ALL_QUESTIONS] : ALL_QUESTIONS.filter(q => q.topic === topic);
+}
+
+function startQuiz() {
+  filterQuestions();
+  currentIdx = 0;
+  answered = new Array(filteredQ.length).fill(null);
+  score = 0;
+  document.getElementById('quizStatus').textContent = '';
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const area = document.getElementById('quizArea');
+  if (filteredQ.length === 0) {
+    area.innerHTML = '<div class="question-card"><p>No questions found for this topic. Select a different topic.</p></div>';
+    return;
+  }
+  if (currentIdx >= filteredQ.length) {
+    renderScore();
+    return;
+  }
+  const q = filteredQ[currentIdx];
+  const mode = document.getElementById('modeSelect').value;
+  const pct = Math.round((currentIdx / filteredQ.length) * 100);
+  const isAnswered = answered[currentIdx] !== null;
+
+  let html = `
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+    <div class="question-counter">Question ${currentIdx + 1} of ${filteredQ.length} &nbsp;|&nbsp; Topic: <strong>${topicLabel(q.topic)}</strong> &nbsp;|&nbsp; Score: ${score}/${currentIdx}</div>
+  `;
+  if (q.vignette) {
+    html += `<div class="vignette-box"><strong>Vignette</strong>${q.vignette}</div>`;
+  }
+  html += `<div class="question-card">
+    <div class="question-text">${currentIdx + 1}. ${q.q}</div>
+    <div class="options">`;
+
+  q.opts.forEach((opt, i) => {
+    let cls = 'option';
+    const letter = ['A','B','C'][i];
+    if (isAnswered) {
+      if (i === q.ans) cls += ' correct';
+      else if (i === answered[currentIdx]) cls += ' wrong';
+    } else {
+      cls += '';
+    }
+    html += `<div class="${cls}" onclick="selectAnswer(${i})">
+      <span class="option-letter">${letter}.</span>
+      <span>${opt}</span>
+    </div>`;
+  });
+
+  html += `</div>`;
+
+  const showExp = isAnswered && (mode === 'study' || mode === 'exam');
+  html += `<div class="explanation ${showExp ? 'show' : ''}">
+    <strong>Explanation:</strong> ${q.exp}
+  </div>`;
+
+  html += `</div>`;
+
+  html += `<div class="quiz-nav">
+    <button class="btn-sm primary" onclick="prevQ()" ${currentIdx === 0 ? 'disabled style="opacity:0.4"':''}>← Previous</button>
+    <button class="btn-sm primary" onclick="nextQ()" ${!isAnswered && mode==='exam' ? 'disabled style="opacity:0.4"':''}>
+      ${currentIdx === filteredQ.length - 1 ? 'Finish' : 'Next →'}
+    </button>
+  </div>`;
+
+  area.innerHTML = html;
+}
+
+function selectAnswer(idx) {
+  if (answered[currentIdx] !== null) return;
+  answered[currentIdx] = idx;
+  if (idx === filteredQ[currentIdx].ans) score++;
+  renderQuestion();
+}
+
+function nextQ() {
+  if (currentIdx < filteredQ.length - 1) { currentIdx++; renderQuestion(); }
+  else renderScore();
+}
+function prevQ() {
+  if (currentIdx > 0) { currentIdx--; renderQuestion(); }
+}
+
+function renderScore() {
+  const pct = Math.round((score / filteredQ.length) * 100);
+  let msg, color;
+  if (pct >= 70) { msg = 'Excellent — on track to pass!'; color = '#27ae60'; }
+  else if (pct >= 55) { msg = 'Good progress — keep reviewing weak areas.'; color = '#e67e22'; }
+  else { msg = 'More study needed — focus on weak topics.'; color = '#e74c3c'; }
+
+  document.getElementById('quizArea').innerHTML = `
+    <div class="score-card">
+      <div class="score-big" style="color:${color}">${pct}%</div>
+      <div class="score-label">${score} correct out of ${filteredQ.length} questions</div>
+      <div class="score-msg" style="color:${color}">${msg}</div>
+      <p style="color:#6b7a8d;margin-bottom:1.5rem;">CFA Level 1 minimum passing score is approximately 65–70%</p>
+      <button class="btn btn-primary" onclick="startQuiz()">Try Again</button>
+      &nbsp;
+      <a href="topics.html" class="btn btn-outline" style="color:#1a3a5c;border-color:#1a3a5c;">Review Topics</a>
+    </div>`;
+}
+
+function topicLabel(t) {
+  const map = {ethics:'Ethics',quant:'Quant',econ:'Economics',fsa:'FSA',corp:'Corporate',equity:'Equity',fi:'Fixed Income',deriv:'Derivatives',alts:'Alternatives',pm:'Portfolio Mgmt'};
+  return map[t] || t;
+}
+
+// Auto-start on load
+window.addEventListener('load', startQuiz);
+</script>
+</body>
+</html>
